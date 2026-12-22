@@ -1,13 +1,13 @@
 # gossamer-wings
 
-[Gossamer Wings](https://github.com/gossamer-lang/gossamer-wings) 0.1.2 on the
+[Gossamer Wings](https://github.com/gossamer-lang/gossamer-wings) 0.2.0 on the
 [Gossamer](https://github.com/gossamer-lang/gossamer) `std::http` server,
 compiled to a native binary with `gos build --release`.
 
 ## Stack
 
-- **Language:** Gossamer 0.93.5
-- **Framework:** Gossamer Wings 0.1.2
+- **Language:** Gossamer 0.94.1
+- **Framework:** Gossamer Wings 0.2.0
 - **Build:** Multi-stage, `debian:bookworm-slim` runtime
 
 ## Endpoints
@@ -24,5 +24,5 @@ compiled to a native binary with `gos build --release`.
 
 - Wings routes requests and reads path and query values into typed structs
 - The server loads the dataset once at startup, and exits with an error if it is missing or malformed
-- std serde writes the JSON; the std `compress_gzip` middleware compresses it
+- std serde writes the JSON; the std `compress_gzip` middleware compresses it at level 1, from the `[server] gzip_level` setting
 - One process serves HTTP on 8080 and HTTPS on 8081 across every core

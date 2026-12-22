@@ -1,5 +1,5 @@
 FROM rust:1.95-bookworm AS build
-ARG GOSSAMER_VERSION=v0.93.5
+ARG GOSSAMER_VERSION=v0.94.1
 ARG LLVM_VERSION=19
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg git \
     && curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /usr/share/keyrings/llvm.gpg \
