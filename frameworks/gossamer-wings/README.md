@@ -6,7 +6,7 @@ compiled to a native binary with `gos build --release`.
 
 ## Stack
 
-- **Language:** Gossamer 0.94.1
+- **Language:** Gossamer 0.94.2
 - **Framework:** Gossamer Wings 0.2.0
 - **Build:** Multi-stage, `debian:bookworm-slim` runtime
 
