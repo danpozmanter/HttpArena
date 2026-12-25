@@ -1,13 +1,13 @@
 # gossamer-wings
 
-[Gossamer Wings](https://github.com/gossamer-lang/gossamer-wings) 0.2.0 on the
+[Gossamer Wings](https://github.com/gossamer-lang/gossamer-wings) 0.2.1 on the
 [Gossamer](https://github.com/gossamer-lang/gossamer) `std::http` server,
 compiled to a native binary with `gos build --release`.
 
 ## Stack
 
-- **Language:** Gossamer 0.94.2
-- **Framework:** Gossamer Wings 0.2.0
+- **Language:** Gossamer 0.94.3
+- **Framework:** Gossamer Wings 0.2.1
 - **Build:** Multi-stage, `debian:bookworm-slim` runtime
 
 ## Endpoints
