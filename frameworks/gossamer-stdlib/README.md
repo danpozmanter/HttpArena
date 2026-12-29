@@ -4,7 +4,7 @@ Gossamer's built-in HTTP server, `std::http`, with no framework.
 
 ## Stack
 
-- **Language:** [Gossamer](https://github.com/gossamer-lang/gossamer) 0.94.6
+- **Language:** [Gossamer](https://github.com/gossamer-lang/gossamer) 0.94.8
 - **Framework:** none
 - **Build:** Multi-stage, `debian:bookworm-slim` runtime
 
