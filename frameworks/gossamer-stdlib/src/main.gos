@@ -62,6 +62,41 @@ fn delay(ms: String) -> http::Response {
     http::Response::text(200, f"{ms}")
 }
 
+// `v` with every array in it reversed, then rotated right by `k` places.
+// Only arrays and objects are looked into: `json::len` is `None` for the rest.
+fn reordered(v: json::Value, k: i64) -> json::Value {
+    if let Some(mut items) = json::as_array(v) {
+        let n = items.len()
+        for i in 0..n {
+            if json::len(items[i]).is_some() { items[i] = reordered(items[i], k) }
+        }
+        if n > 1 {
+            // Reversing and then turning right by `turn` is reversing each
+            // of the two parts where it lies.
+            let turn = k.rem_euclid(n)
+            items[0..turn].reverse()
+            items[turn..n].reverse()
+        }
+        return json::Value::Array(items)
+    }
+    let Some(members) = json::entries(v) else { return v }
+    let mut out = v
+    for (key, member) in members {
+        if json::len(member).is_some() { out = json::set(out, key, reordered(member, k)) }
+    }
+    out
+}
+
+fn reorder(r: http::Request) -> Result<http::Response, errors::Error> {
+    let Some(k) = r.query_value("k").unwrap_or("").to_i64() else {
+        return Ok(http::Response::text(400, "k: expected a whole number"))
+    }
+    let Ok(doc) = json::parse(r.body) else {
+        return Ok(http::Response::text(400, "body: expected JSON"))
+    }
+    Ok(http::Response::json(200, json::encode(reordered(doc, k))?))
+}
+
 struct App {
     items: Frozen<Vec<Item>>
 
@@ -93,6 +128,7 @@ impl http::Handler for App {
         if path == "/baseline11" { return Ok(sum(r)) }
         if let Some(ms) = path.strip_prefix("/delay/") { return Ok(delay(ms)) }
         if let Some(count) = path.strip_prefix("/json/") { return self.listing(r, count) }
+        if path == "/json" && r.method == "POST" { return reorder(r) }
         if path == "/echo" && r.method == "POST" {
             return Ok(http::Response {
                 status: 200, body: r.raw_body, content_type: "application/octet-stream"
